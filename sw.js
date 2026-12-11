@@ -1,4 +1,4 @@
-var CACHE = "glowfit-cache-v8";
+var CACHE = "glowfit-cache-v10";
 var ASSETS = ["./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
