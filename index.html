@@ -239,35 +239,44 @@ var SUA2=mk(176,[40,100],null,[55,-15],[0,0]),SUB2=mk(180,[40,100],null,[0,0],[8
 var HGB=mk(105,[0,5],null,[10,-6]);
 var KBA=mk(176,[85,95],null,[2,0],[-3,-1]),KBB=mk(168,[85,95],null,[-42,-42],[-3,-1]);
 var BDB=mk(108,[105,105],[0,0],[0,-90],[-100,-100]);
+var SITA=mk(270,[210,260],null,[135,35],null,5),SITB=mk(168,[120,210],null,[135,35],null,5);
+var BTA=mk(212,[95,95],null,[125,125],null,6),BTB=mk(196,[100,100],null,[150,60],null,6);
+var RTA=mk(215,[110,110],null,[140,60],null,6),RTB=mk(215,[60,60],null,[140,60],null,6);
+var SPA=mk(103.45,[0,90],[180,180],[-76.55,-76.55]),SPB=mk(96,[0,90],[180,180],[-84,-84]);
 var EX={},LIB=[];
 function X(id,n,m,c,z,k,bpm,pin,ax,o){o=o||{};var q=o.alt?[k[0],k[1],k[0],SW(k[1])]:k;EX[id]={id:id,n:n,m:m,c:c,z:z,q:q,bpm:bpm,pin:pin,ax:ax,e:o.e,h:o.h,hold:o.hold,pr:o.pr,alt:o.alt};LIB.push(EX[id]);}
-X("march","Power March + Arm Swings","Full Body","Knees high, reach the opposite arm to the sky.","full",[MA,MB],100,"hp",100,{alt:1});
-X("hipcirc","Hip Opener Swings","Hips & Glutes","Swing each leg front to back, keep your chest tall.","hip,glute",[HC1,HC2],60,"hp",100,{alt:1});
-X("inchworm","Inchworm Walkouts","Core, Hamstrings & Shoulders","Walk your hands out to plank, then walk back.","core,shoulder,quad",[ST,FD,P1,FD],24,"hd",120);
-X("squat","Tempo Squats","Quads & Glutes","3 seconds down, pause, drive up through your heels.","glute,quad",[ST,SQB],30,"ft",95);
+X("march","Power March","Full Body","Knees high, reach the opposite arm to the sky.","full",[MA,MB],100,"hp",100,{alt:1});
+X("hipcirc","Leg Swings","Hips & Glutes","Swing each leg front to back, keep your chest tall.","hip,glute",[HC1,HC2],60,"hp",100,{alt:1});
+X("inchworm","Inchworms","Core, Hamstrings & Shoulders","Walk your hands out to plank, then walk back.","core,shoulder,quad",[ST,FD,P1,FD],24,"hd",120);
+X("squat","Squats","Quads & Glutes","3 seconds down, pause, drive up through your heels.","glute,quad",[ST,SQB],30,"ft",95);
 X("fastsq","Speed Squats","Quads & Glutes","Fast and controlled, sit back, stand tall, keep rolling.","glute,quad",[ST,SQB],60,"ft",95,{e:"squat"});
-X("burpee","Step-Back Burpees (No Jump)","Full Body","Hands down, step back, step in, stand tall.","full",[ST,CR,P1,CR],55,"hd",120);
+X("burpee","Step-Back Burpees","Full Body","Hands down, step back, step in, stand tall.","full",[ST,CR,P1,CR],55,"hd",120);
 X("sofaclimb","Sofa Climbers","Core, Shoulders & Cardio","Hands on the sofa, drive your knees to your chest.","core,shoulder",[INCA,INCB],110,"hp",95,{alt:1,pr:"sofa",h:"mtnc"});
-X("rlunge","Alternating Reverse Lunges","Glutes & Quads","Step back, front knee over ankle.","glute,quad",[ST,RLB],50,"fw",110,{alt:1});
-X("glide","Glide Steps","Outer Glutes & Cardio","Step wide side to side, stay low, no hopping.","glute,quad",[SKA0,SW(SKA0)],80,"hp",100);
+X("rlunge","Reverse Lunges","Glutes & Quads","Step back, front knee over ankle.","glute,quad",[ST,RLB],50,"fw",110,{alt:1});
+X("glide","Side Glides","Outer Glutes & Cardio","Step wide side to side, stay low, no hopping.","glute,quad",[SKA0,SW(SKA0)],80,"hp",100);
 X("stepjack","Step Jacks","Full Body Cardio","Step out, arms up, step back. Quick and quiet.","full",[ST,SJB],110,"hp",100,{alt:1});
-X("kneelift","Fast Knee Lifts","Cardio & Lower Abs","Knees to hip height, pump your arms, no jumping.","core,quad",[HKA,HKB],130,"hp",100,{alt:1});
+X("kneelift","High Knees","Cardio & Lower Abs","Knees to hip height, pump your arms, no jumping.","core,quad",[HKA,HKB],130,"hp",100,{alt:1});
+X("pjack","Plank Jacks","Core & Cardio","Step one foot out, then the other, hips level, no jumping.","core,shoulder",[P1,PJB],90,"hp",95,{alt:1});
+X("situp","Sit-Ups","Abs","Knees bent, curl all the way up slow, hands light behind your head.","core",[SITA,SITB],40,"hp",100);
+X("boat","Boat Tucks","Lower Abs","Lean back, legs long, then pull your knees in.","core",[BTA,BTB],40,"hp",100,{e:"deadbug"});
+X("rtwist","Russian Twists","Obliques & Waist","Lean back, twist side to side, tap the floor each time.","core",[RTA,RTB],60,"hp",100,{e:"deadbug"});
+X("sidepl","Side Plank Hip Dips","Obliques & Waist","Stack your feet, lift, dip your hip an inch, press up. Switch sides each set.","core,shoulder",[SPA,SPB],40,"hp",95,{e:"plank"});
 X("footap","Plank Foot Taps","Core & Shoulders","Strong plank, tap one foot out, then the other.","core,shoulder",[P1,PFT],90,"hp",95,{alt:1});
 X("squatknee","Squat + Knee Drive","Glutes & Obliques","Squat low, stand, drive one knee to the elbow.","glute,core",[SQB,KEB],70,"hp",100,{alt:1});
-X("stepup","Stair Step-Ups","Glutes & Quads","Drive through the heel, stand tall, step down slow.","glute,quad",[SUA2,SUB2],40,"ft",100,{pr:"step"});
-X("sumo","Wide-Stance Sumo Squats","Inner Thighs & Glutes","Toes out, sink straight down, squeeze up.","glute,quad",[ST,SUM],40,"ft",95);
+X("stepup","Step-Ups","Glutes & Quads","Drive through the heel, stand tall, step down slow.","glute,quad",[SUA2,SUB2],40,"ft",100,{pr:"step"});
+X("sumo","Sumo Squats","Inner Thighs & Glutes","Toes out, sink straight down, squeeze up.","glute,quad",[ST,SUM],40,"ft",95);
 X("curtsy","Curtsy Lunges","Side Glutes & Hips","Cross behind, hips square, chest tall.","glute,hip",[ST,CUB],44,"fw",105,{alt:1});
-X("hinge","Hip Hinge Good Mornings","Glutes & Hamstrings","Push hips back, flat back, squeeze up tall.","glute,quad",[ST,HGB],36,"ft",95);
-X("bridge","Glute Bridges (2s Squeeze)","Glutes","Lift hips, squeeze 2 seconds at the top.","glute",[BRA,BRB,BRB],45,"ft",140);
-X("sbridge","Single-Leg Glute Bridges","Glutes & Hamstrings","One leg up, hips level, squeeze at the top.","glute,quad",[BRA,SBB],40,"ft",140,{alt:1});
+X("hinge","Good Mornings","Glutes & Hamstrings","Push hips back, flat back, squeeze up tall.","glute,quad",[ST,HGB],36,"ft",95);
+X("bridge","Glute Bridges","Glutes","Lift hips, squeeze 2 seconds at the top.","glute",[BRA,BRB,BRB],45,"ft",140);
+X("sbridge","Single-Leg Bridges","Glutes & Hamstrings","One leg up, hips level, squeeze at the top.","glute,quad",[BRA,SBB],40,"ft",140,{alt:1});
 X("donkey","Donkey Kicks","Upper Glutes","Heel to the ceiling, hips square.","glute",[AF,DKB],70,"hp",100,{alt:1});
 X("kickback","Standing Kickbacks","Glutes","Kick straight back, squeeze, don't arch.","glute",[KBA,KBB],60,"fw",100,{alt:1});
-X("mtnc","Slow Mountain Climbers","Full Core","Slow knees to chest, hips low.","core,shoulder",[P1,MCB],80,"hp",95,{alt:1,e:"sofaclimb"});
-X("plank","Forearm Plank Hold","Deep Abs","Straight line, abs and glutes tight.","core",[FP,PL(10,[0,90])],30,"hp",95,{hold:1,h:"plankupdown"});
+X("mtnc","Mountain Climbers","Full Core","Slow knees to chest, hips low.","core,shoulder",[P1,MCB],80,"hp",95,{alt:1,e:"sofaclimb"});
+X("plank","Plank","Deep Abs","Straight line, abs and glutes tight.","core",[FP,PL(10,[0,90])],30,"hp",95,{hold:1,h:"plankupdown"});
 X("deadbug","Dead Bug","Deep Core","Opposite arm and leg reach, back flat.","core",[DBA,DBB],45,"hp",100,{alt:1});
 X("birddog","Bird Dog","Core, Back & Glutes","Opposite arm and leg, hips level, no wobble.","core,back,glute",[AF,BDB],40,"hp",100,{alt:1});
 X("bicycle","Bicycle Crunches","Obliques & Upper Abs","Elbow to opposite knee, slow twist.","core",[BCA,BCB],70,"hp",100,{alt:1});
-X("kneeelbow","Standing Knee-to-Elbow","Obliques & Core","Drive the knee up, crunch to the elbow.","core",[KEA,KEB],70,"hp",100,{alt:1});
+X("kneeelbow","Knee-to-Elbow","Obliques & Core","Drive the knee up, crunch to the elbow.","core",[KEA,KEB],70,"hp",100,{alt:1});
 X("revcrunch","Reverse Crunches","Lower Belly","Curl knees up, lift hips, no swinging.","core",[RCA,RCB],50,"hp",90);
 X("flutter","Flutter Kicks","Lower Abs","Legs low, small fast kicks, abs tight.","core",[SCA,SCB],120,"hp",90,{alt:1});
 X("legraise","Lying Leg Raises","Lower Abs","Lower slowly, back pressed down.","core",[LRA,LRB],40,"hp",90);
@@ -276,27 +285,27 @@ X("kneepush","Knee Push-Ups","Chest, Shoulders & Triceps","Knees down, straight 
 X("pushup","Full Push-Ups","Chest, Shoulders & Triceps","Body straight, chest to floor, press.","chest,arm",[P1,PD],44,"ft",48,{e:"kneepush",h:"slowpush"});
 X("widek","Wide Knee Push-Ups","Outer Chest","Hands wide, knees down, chest low.","chest,shoulder",[KP(40.9,[0,0]),KP(11.9,[-100,30])],44,"kn",60,{e:"wallpush",h:"widepush"});
 X("widepush","Wide Push-Ups","Outer Chest","Hands wider than shoulders, core tight.","chest,shoulder",[P1,PD],44,"ft",48,{e:"widek"});
-X("tricepdip","Chair Tricep Dips","Back of Arms","Elbows back, lower slowly, press up.","arm",[DIA,DIB],44,"hd",120,{pr:"chair"});
+X("tricepdip","Tricep Dips","Back of Arms","Elbows back, lower slowly, press up.","arm",[DIA,DIB],44,"hd",120,{pr:"chair"});
 X("shtap","Plank Shoulder Taps","Shoulders & Core","Hips still, tap the opposite shoulder.","shoulder,core",[P1,STB],80,"hp",95,{alt:1});
 X("plankupdown","Plank Up-Downs","Chest, Arms & Core","Elbow, elbow, hand, hand. Switch lead.","chest,arm,core",[FP,P1],50,"ft",48,{e:"plank"});
-X("slowkn","Slow Negative Knee Push-Ups","Chest & Arms","3 seconds down, then press up.","chest,arm",[KP(40.9,[0,0]),KP(11.9,[-100,30])],20,"kn",60,{e:"kneepush",h:"slowpush"});
-X("slowpush","Slow Negative Push-Ups","Chest & Arms","3 seconds down, then press up.","chest,arm",[P1,PD],20,"ft",48,{e:"slowkn"});
-X("superman","Superman Back Lifts","Upper Back & Posture","Lift chest, arms and legs, squeeze your back.","back,glute",[SUA,SUB],30,"hp",85);
+X("slowkn","Slow Knee Push-Ups","Chest & Arms","3 seconds down, then press up.","chest,arm",[KP(40.9,[0,0]),KP(11.9,[-100,30])],20,"kn",60,{e:"kneepush",h:"slowpush"});
+X("slowpush","Slow Push-Ups","Chest & Arms","3 seconds down, then press up.","chest,arm",[P1,PD],20,"ft",48,{e:"slowkn"});
+X("superman","Superman","Upper Back & Posture","Lift chest, arms and legs, squeeze your back.","back,glute",[SUA,SUB],30,"hp",85);
 X("pike","Pike Push-Ups","Shoulders","Hips high, lower the crown of your head.","shoulder,arm",[PKA,PKB],36,"ft",60);
-X("chestsq","Chest Squeeze Finisher","Inner Chest","Press your palms together hard and breathe.","chest",[CHA,CHB],30,"hp",100,{hold:1});
+X("chestsq","Chest Squeeze","Inner Chest","Press your palms together hard and breathe.","chest",[CHA,CHB],30,"hp",100,{hold:1});
 X("childs","Child's Pose","Back, Shoulders & Hips","Sit back on your heels, melt into the floor.","back,hip",[CP1,CP2],12,"kn",110,{hold:1});
-X("hipflexor","Kneeling Hip Flexor & Quad Stretch","Hips & Thighs","Tuck your pelvis and drift your hips forward.","hip,quad",[HF1,HF2],12,"ft",125,{hold:1});
-X("chestopen","Standing Chest Opener + Deep Breathing","Chest & Shoulders","Hands behind you, lift and breathe deep.","chest,shoulder",[CO1,CO2],14,"hp",100,{hold:1});
+X("hipflexor","Hip Flexor Stretch","Hips & Thighs","Tuck your pelvis and drift your hips forward.","hip,quad",[HF1,HF2],12,"ft",125,{hold:1});
+X("chestopen","Chest Opener","Chest & Shoulders","Hands behind you, lift and breathe deep.","chest,shoulder",[CO1,CO2],14,"hp",100,{hold:1});
 /* floor-contact sets: s=feet, h=hands+feet, t=torso (hip+shoulder), p=hip, k=hands+knees, b=shoulder+feet */
-var GM={fastsq:"s",march:"s",hipcirc:"s",inchworm:"h",squat:"s",burpee:"h",sofaclimb:"h",rlunge:"s",glide:"s",stepjack:"s",kneelift:"s",footap:"h",squatknee:"s",stepup:"s",sumo:"s",curtsy:"s",hinge:"s",bridge:"b",sbridge:"b",donkey:"k",kickback:"s",mtnc:"h",plank:"h",deadbug:"t",birddog:"k",bicycle:"t",kneeelbow:"s",revcrunch:"t",flutter:"t",legraise:"t",wallpush:"s",kneepush:"k",pushup:"h",widek:"k",widepush:"h",tricepdip:"s",shtap:"h",plankupdown:"h",slowkn:"k",slowpush:"h",superman:"p",pike:"h",chestsq:"s",childs:"k",hipflexor:"s",chestopen:"s"};
+var GM={situp:"t",boat:"p",rtwist:"p",sidepl:"h",pjack:"h",fastsq:"s",march:"s",hipcirc:"s",inchworm:"h",squat:"s",burpee:"h",sofaclimb:"h",rlunge:"s",glide:"s",stepjack:"s",kneelift:"s",footap:"h",squatknee:"s",stepup:"s",sumo:"s",curtsy:"s",hinge:"s",bridge:"b",sbridge:"b",donkey:"k",kickback:"s",mtnc:"h",plank:"h",deadbug:"t",birddog:"k",bicycle:"t",kneeelbow:"s",revcrunch:"t",flutter:"t",legraise:"t",wallpush:"s",kneepush:"k",pushup:"h",widek:"k",widepush:"h",tricepdip:"s",shtap:"h",plankupdown:"h",slowkn:"k",slowpush:"h",superman:"p",pike:"h",chestsq:"s",childs:"k",hipflexor:"s",chestopen:"s"};
 Object.keys(GM).forEach(function(k){if(EX[k])EX[k].g=GM[k];});
 var LV={1:{name:"Beginner",n:5,sets:2,reps:"10–12",rm:11,w:25,r:35,wb:60},2:{name:"Intermediate",n:7,sets:3,reps:"12–15",rm:14,w:35,r:25,wb:45},3:{name:"Advanced",n:9,sets:3,reps:"15–20",rm:18,w:45,r:15,wb:30}};
 var WARM=["march","hipcirc","inchworm"],COOL=["childs","hipflexor","chestopen"];
 var CATS=[
-{id:"fat",name:"Fat Melt Circuit",sub:"Low-impact, high-burn cardio",card:["squat","full"],pool:["squat","stepjack","rlunge","burpee","kneelift","sofaclimb","squatknee","glide","fastsq"]},
-{id:"glute",name:"Booty Sculpt & Tone",sub:"Glutes, hips & thighs",card:["bridge","glute"],pool:["squat","rlunge","sumo","hinge","bridge","stepup","curtsy","sbridge","kickback"]},
-{id:"core",name:"Flat Core Lab",sub:"Waist, abs & posture",card:["plank","core"],pool:[["sofaclimb","mtnc","mtnc"],"deadbug","birddog","bicycle","plank","kneeelbow","inchworm","squatknee","flutter"]},
-{id:"upper",name:"Upper Tone & Posture",sub:"Chest, arms & back",card:["pushup","chest,arm"],pool:[["wallpush","kneepush","pushup"],["widek","widek","widepush"],"tricepdip","shtap","superman","plankupdown",["slowkn","slowkn","slowpush"],"pike","chestsq"]}];
+{id:"fat",name:"Cardio",sub:"Fat burn, low impact",card:["squat","full"],pool:["squat","stepjack","rlunge","burpee","kneelift","sofaclimb","squatknee","glide","fastsq"]},
+{id:"glute",name:"Glutes",sub:"Hips & thighs",card:["bridge","glute"],pool:["squat","rlunge","sumo","hinge","bridge","stepup","curtsy","sbridge","kickback"]},
+{id:"core",name:"Core",sub:"Abs & waist",card:["plank","core"],pool:[["sofaclimb","mtnc","mtnc"],"deadbug","situp","birddog","plank","sidepl","bicycle","boat","rtwist"]},
+{id:"upper",name:"Upper Body",sub:"Chest, arms & back",card:["pushup","chest,arm"],pool:[["wallpush","kneepush","pushup"],["widek","widek","widepush"],"tricepdip","shtap","superman","plankupdown",["slowkn","slowkn","slowpush"],"pike","chestsq"]}];
 var WATER=["Take 2 small sips of water—keep that glow going!","Grab a quick sip—hydration keeps the engine burning!","Sip, breathe, shake out your legs. You're crushing it.","Water break! Your muscles love it, and so does your skin.","Two sips, one deep breath, then back to being unstoppable."];
 var CONGRATS=["You out-worked your couch AND your excuses. Zero subscriptions, zero equipment, 100% legend.","Gym membership? Never heard of her. You just built a gym out of your living room floor.","That was sweat well spent. Your future self is sending you a thank-you text.","Another workout done and not a single dollar spent. Chef's kiss.","Consistency looks great on you. The glow helps too. Mostly the glow.","Burpees survived, excuses defeated. Go drink water and stretch like the queen you are."];
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
