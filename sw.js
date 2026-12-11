@@ -1,5 +1,5 @@
-var CACHE = "glowfit-cache-v1";
-var ASSETS = ["./index.html", "./manifest.json"];
+var CACHE = "glowfit-cache-v2";
+var ASSETS = ["./index.html", "./manifest.json", "./anim.js", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));
